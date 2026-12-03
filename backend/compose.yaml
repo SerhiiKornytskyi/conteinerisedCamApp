@@ -1,0 +1,30 @@
+# Run on the Raspberry Pi with:  docker compose up -d --build
+# Stop the host's own motion first so the webcam isn't busy:
+#   sudo systemctl disable --now motion
+
+services:
+  # ---- Node.js API (src/server.js) ------------------------------------------
+  server:                                     # service name; also its hostname on the compose network (motion calls http://server:3000)
+    build:
+      context: .                              # build from ./Dockerfile in this folder
+    restart: unless-stopped                   # restart after crashes and Pi reboots, unless you stopped it yourself
+    env_file: .env                            # load JWT_SECRET, JWT_EXPIRES_IN, ... from backend/.env (kept out of the image)
+    environment:
+      NODE_ENV: production                    # run Express/npm in production mode
+    ports:
+      - 3000:3000                             # publish the API on the Pi's port 3000 (host:container)
+    volumes:
+      - /home/protectr/motionCamAppBe/captured:/usr/src/app/captured:ro   # recordings written by motion (host path on the Pi); read-only, the API only serves them
+      - ./api/data:/usr/src/app/api/data      # users.json lives on the Pi, so it survives rebuilds and is writable
+
+  # ---- motion (webcam motion detection + recording) -------------------------
+  motion:                                     # service name for the motion container
+    build:
+      context: ./motion                       # build from ./motion/Dockerfile (Debian + motion + curl)
+    restart: unless-stopped                   # restart after crashes and Pi reboots, unless you stopped it yourself
+    depends_on:
+      - server                                # start the API first, so the on_event_start trigger has something to call
+    devices:
+      - /dev/video0:/dev/video0               # give the container access to the webcam (host device:container device)
+    volumes:
+      - /home/protectr/motionCamAppBe/captured:/var/lib/motion            # host folder on the Pi : motion target_dir inside the container
