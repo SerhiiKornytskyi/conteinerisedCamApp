@@ -27,6 +27,6 @@ services:
     devices:
       - /dev/video0:/dev/video0               # give the container access to the webcam (host device:container device)
     ports:
-      - "8081:8081"
+      - "8082:8081"
     volumes:
       - /home/protectr/motionCamAppBe/captured:/var/lib/motion            # host folder on the Pi : motion target_dir inside the container
