@@ -21,7 +21,8 @@ const nextConfig: NextConfig = {
       return [
         {
           source: "/api/:path*",
-          destination: `${process.env.TEMP_RPI3_LINK}:${process.env.TEMP_API_PORT}/api/:path*`,
+          destination: `${process.env.NEXT_PUBLIC_TEMP_RPI3_LINK}:${process.env.TEMP_RPI_STREAM_PORT}/api/:path*`,
+          //destination: `${process.env.TEMP_RPI3_LINK}:${process.env.TEMP_API_PORT}/api/:path*`,
           // destination: "http://localhost:3000/api/:path*",
         }
       ];

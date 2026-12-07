@@ -2,8 +2,15 @@
 
 When you're ready, start your application by running:
 `docker compose up --build`.
+ or
+ `sudo docker compose up -d --build`
 
-Your application will be available at http://localhost:3000.
+
+Your application will be available at http://localhost:3000. // example
+
+to track logs -  `sudo docker compose logs -f server`
+
+
 
 ### Deploying your application to the cloud
 
