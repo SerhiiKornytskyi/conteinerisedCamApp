@@ -79,7 +79,7 @@ export default function LiveViewPage() {
       >
         <h2 className="text-lg font-medium text-zinc-900">Live view</h2>
         <Suspense fallback={<Loading />}>
-          <LiveViewComponent path={`${process.env.NEXT_PUBLIC_TEMP_RPI3_LINK}:${process.env.TEMP_RPI_STREAM_PORT_MOTION}`} />
+          <LiveViewComponent path={`${process.env.NEXT_PUBLIC_TEMP_RPI3_LINK}:${process.env.NEXT_PUBLIC_TEMP_RPI_STREAM_PORT_MOTION}`} />
         </Suspense>
       </section>
       <section
