@@ -20,3 +20,23 @@ export const getCaptureList = async () => {
         url: `${cap.url}?token=${encodeURIComponent(token ?? "")}`,
     }));
 }
+
+export const deleteCapture = async (filename: string): Promise<void> => {
+    const token = getToken();
+
+    if (!token) {
+        throw new Error('You must be signed in to delete captures');
+    }
+
+    const response = await fetch(`/api/videos/${encodeURIComponent(filename)}`, {
+        method: 'DELETE',
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+
+    if (!response.ok) {
+        const error = await response.json() as { error?: string; message?: string };
+        throw new Error(error.error ?? error.message ?? 'Failed to delete capture');
+    }
+}

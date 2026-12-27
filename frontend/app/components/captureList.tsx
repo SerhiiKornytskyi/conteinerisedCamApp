@@ -1,10 +1,13 @@
 import { CaptureData } from "@/types/types";
+import useDeleteCapture from "../hooks/use-delete-capture";
 
 type CaptureListProps = {
     captures: CaptureData[];
 };
 
 const CaptureList = ({ captures }: CaptureListProps) => {
+    const deleteCapture = useDeleteCapture();
+
     if (captures.length === 0) {
         return (
             <p className="mt-4 text-sm text-zinc-500">
@@ -36,9 +39,28 @@ const CaptureList = ({ captures }: CaptureListProps) => {
                         >
                             {capture.name}
                         </h3>
+                        <button
+                            type="button"
+                            className="mt-3 rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            disabled={deleteCapture.isPending}
+                            onClick={() => {
+                                if (window.confirm(`Delete ${capture.name}? This cannot be undone.`)) {
+                                    deleteCapture.mutate(capture.name);
+                                }
+                            }}
+                        >
+                            {deleteCapture.isPending && deleteCapture.variables === capture.name
+                                ? "Deleting…"
+                                : "Delete"}
+                        </button>
                     </div>
                 </article>
             ))}
+            {deleteCapture.isError && (
+                <p className="w-full text-sm text-red-600" role="alert">
+                    {deleteCapture.error.message}
+                </p>
+            )}
         </div>
     );
 };

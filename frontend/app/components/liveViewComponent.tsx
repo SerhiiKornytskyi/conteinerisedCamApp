@@ -11,9 +11,7 @@ const LiveViewComponent = ({path} : {path: string}) => {
     return (
         // "liveView" 
         <>
-            <video className="w-full h-100" controls>
-                <source src={path} type="video/x-matroska" />
-            </video>
+            <img className="w-full h-100" src={path} alt="Live view" />
         </>
     );
 

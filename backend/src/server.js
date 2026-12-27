@@ -201,6 +201,28 @@ app.get("/api/videos/:filename", tokenFromQuery, authenticateToken, (req, res) =
   });
 });
 
+app.delete("/api/videos/:filename", authenticateToken, (req, res) => {
+  const filename = req.params.filename;
+
+  if (!/^[a-zA-Z0-9._-]+\.(mp4|webm|mov|mkv)$/i.test(filename)) {
+    return res.status(400).json({ error: "Invalid filename" });
+  }
+
+  const filePath = path.join(capturedDir, filename);
+  fs.unlink(filePath, err => {
+    if (err) {
+      if (err.code === "ENOENT") {
+        return res.status(404).json({ error: "Video not found" });
+      }
+
+      console.error("Unable to delete video:", err);
+      return res.status(500).json({ error: "Unable to delete video" });
+    }
+
+    return res.status(200).json({ message: "Video deleted" });
+  });
+});
+
 app.get("/api/videos", authenticateToken, (req, res) => {
   fs.readdir(capturedDir, (err, files) => {
     if (err) {
